@@ -552,10 +552,13 @@
        are short marquee lines, not prose. */
     white-space: nowrap;
   }
+  /* Inline, so no line break can fall between the last word and the
+     dot (an inline-block would be its own breakable box). The nudge
+     is a relative offset because transforms skip inline boxes. */
   .dot {
     color: oklch(0.82 0.22 115);
-    display: inline-block;
-    transform: translateY(0.02em);
+    position: relative;
+    top: 0.02em;
     font-weight: 600;
   }
 
