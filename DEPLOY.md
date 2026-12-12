@@ -27,7 +27,8 @@ Every site on the shared NAS exposes three hostnames:
 | ----------------- | ------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------- |
 | Staging origin    | `skovbyesexologi-com.stage.denfrievilje.dk` | `*.stage.denfrievilje.dk` wildcard    | Editor preview + Sveltia OAuth callback. `X-Robots-Tag: noindex, nofollow`. |
 | Production origin | `skovbyesexologi-com.prod.denfrievilje.dk`  | `*.prod.denfrievilje.dk` wildcard     | Internal canonical origin. CDN-fronted client-facing apex CNAMEs to this.   |
-| Public apex       | `skovbyesexologi.com`                       | Issued by Cloudflare on the apex zone | What end users hit. Cloudflare-proxied (orange-cloud).                      |
+| Public apex       | `signeskovbye.com`                          | Issued by Cloudflare on the apex zone | What end users hit. Cloudflare-proxied (orange-cloud).                      |
+| Secondary domain  | `skovbyesexologi.com`                       | Issued by Cloudflare on its own zone  | 301-redirects to the public apex, path and query intact.                    |
 
 `<DOMAIN_DASHED>` = `<DOMAIN>` with dots replaced by dashes. Keeping the
 whole origin inside one DNS label means a single wildcard cert covers
@@ -110,7 +111,7 @@ into DSM's cert store, then bind to vhosts in step 6 below.
 [github.com/settings/applications/new](https://github.com/settings/applications/new):
 
 - Application name: `skovbyesexologi.com CMS`
-- Homepage URL: `https://skovbyesexologi.com`
+- Homepage URL: `https://signeskovbye.com`
 - Authorization callback URL: `https://skovbyesexologi-com.stage.denfrievilje.dk/auth/callback`
 
 Copy the generated **Client ID** and **Client Secret** — you'll paste
@@ -219,12 +220,14 @@ DSM → Web Station → Web Service Portal → **Create**:
 
 #### Production vhost
 
-One DSM vhost serves every public hostname for this site (apex, www,
-legacy domains). All requests land in Caddy, which serves canonical or
+One DSM vhost serves every public hostname for this site (the apex,
+the secondary domain, and the `www` name of each). All requests land in Caddy, which serves canonical or
 301-redirects based on Host.
 
 - Hostnames (multi-SAN on the same vhost):
   - `skovbyesexologi-com.prod.denfrievilje.dk` (canonical NAS origin)
+  - `signeskovbye.com` (canonical)
+  - `www.signeskovbye.com`
   - `skovbyesexologi.com`
   - `www.skovbyesexologi.com`
 - Back-end: nginx
@@ -241,36 +244,43 @@ legacy domains). All requests land in Caddy, which serves canonical or
 
 #### TLS strategy
 
-skovbyesexologi.com is **CF-fronted**, so:
+The public hostnames are **CF-fronted**, so:
 
-- The apex (`skovbyesexologi.com`) and `www` are CF-proxied (orange
-  cloud). Cloudflare terminates TLS for them; the cert at the NAS only
-  needs to cover `skovbyesexologi-com.prod.denfrievilje.dk`.
+- `signeskovbye.com`, `skovbyesexologi.com` and their `www` names are
+  CF-proxied (orange cloud). Cloudflare terminates TLS for them; the
+  cert at the NAS only needs to cover
+  `skovbyesexologi-com.prod.denfrievilje.dk`.
 - Bind the `*.prod.denfrievilje.dk` wildcard cert to the production
   vhost.
-- Ask the site owner to CNAME `skovbyesexologi.com` →
+- Ask the site owner to CNAME each public hostname →
   `skovbyesexologi-com.prod.denfrievilje.dk` (orange cloud on).
+- A hostname that resolves straight to the NAS (grey cloud) has to be
+  a SAN on the vhost cert instead.
 
 #### Caddyfile-side canonicalisation
 
 `deploy/Caddyfile.production` has an `@non_canonical` matcher block
 listing every hostname that should 301-redirect to the canonical apex.
-Edit when adding a new hostname:
+`{uri}` carries path and query, so `skovbyesexologi.com/ydelser/terapi`
+lands on `signeskovbye.com/ydelser/terapi`. Edit when adding a new
+hostname:
 
 ```caddy
 @non_canonical {
+    host www.signeskovbye.com
+    host skovbyesexologi.com
     host www.skovbyesexologi.com
     host skovbyesexologi-com.prod.denfrievilje.dk
-    # host legacy-brand.dk  ← new entries here
+    # host another-name.dk  ← new entries here
 }
-redir @non_canonical https://skovbyesexologi.com{uri} 301
+redir @non_canonical https://signeskovbye.com{uri} 301
 ```
 
 Commit → merge `staging → main` → next agent fire picks up the change.
 
 ### 6. Cloudflare cache decision
 
-**Production** (`skovbyesexologi.com`): dedicated CF zone. Set
+**Production** (`signeskovbye.com`): dedicated CF zone. Set
 `CF_API_TOKEN` + `CF_ZONE_ID` in
 `/volume1/docker/nas-sites/sites.d/skovbyesexologi.com.production.env`
 on the NAS — the agent purges cache after each deploy.
@@ -308,7 +318,7 @@ the self-hosted OAuth proxy and writes edits to the `staging` branch.
 4. Happy? Visit `…/publish` on the same domain → click **Publish to
    production** → opens a `staging → main` PR.
 5. Approve at the GitHub `production-gate` environment prompt.
-6. Wait ~6 min. `skovbyesexologi.com` is live, CF cache purged.
+6. Wait ~6 min. `signeskovbye.com` is live, CF cache purged.
 
 ### Developer flow
 

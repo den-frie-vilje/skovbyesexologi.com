@@ -257,7 +257,7 @@ jobs:
         PUBLIC_BUILD_TIME=${{ github.event.head_commit.timestamp }}
         STRIP_EDITOR=true
       # Verify against the .prod.* ORIGIN, not the client-facing
-      # apex skovbyesexologi.com. The apex sits behind Cloudflare,
+      # apex signeskovbye.com. The apex sits behind Cloudflare,
       # which can return cached HTML even with the verify step's
       # cache-bust query — the origin gives an unambiguous read of
       # whether the agent's deploy actually landed.

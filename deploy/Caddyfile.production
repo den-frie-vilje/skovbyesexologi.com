@@ -1,15 +1,18 @@
-# Front-door reverse proxy for production (skovbyesexologi.com).
+# Front-door reverse proxy for production (signeskovbye.com).
 #
 # Web Station proxies every production hostname for this site
-# (apex, www, legacy domains…) to 127.0.0.1:8081.
+# (signeskovbye.com, skovbyesexologi.com, their www names) to
+# 127.0.0.1:8081.
 #
 # Two responsibilities Caddy handles:
 #   1. Path routing — /admin + /publish blocks, /*
 #   2. Host canonicalization — redirect non-canonical hostnames
-#      (www, legacy brands) to the apex so SEO doesn't see
-#      duplicate content.
+#      (www, skovbyesexologi.com) to the canonical apex so SEO
+#      doesn't see duplicate content. The redirect keeps path and
+#      query, so a deep link on any hostname lands on the same
+#      page of the canonical site.
 #
-# Adding a new legacy hostname: add its A-record on the client
+# Adding a new secondary hostname: add its A-record on the client
 # side, add it as a SAN on the DSM vhost (so LE reissues the
 # multi-SAN cert), add it to the @non_canonical matcher below.
 
@@ -24,7 +27,7 @@
     route {
         # Host canonicalization. List every non-canonical
         # production hostname here; Caddy 301s them to the
-        # canonical apex (skovbyesexologi.com).
+        # canonical apex (signeskovbye.com), path and query intact.
         #
         # The `.prod.denfrievilje.dk` internal origin is
         # COMMENTED OUT by default — uncomment AFTER the
@@ -35,14 +38,14 @@
         # internal origin directly without chasing a 301 to
         # a dead name).
         #
-        # Edit this list when adding a new legacy domain too.
+        # Edit this list when adding a new secondary domain too.
         @non_canonical {
+            host www.signeskovbye.com
+            host skovbyesexologi.com
             host www.skovbyesexologi.com
             # host skovbyesexologi-com.prod.denfrievilje.dk   ← uncomment after DNS delegated
-            # host legacy-brand.dk
-            # host oldname.com
         }
-        redir @non_canonical https://skovbyesexologi.com{uri} 301
+        redir @non_canonical https://signeskovbye.com{uri} 301
 
         # Plain HTTP → HTTPS. DSM's reverse proxy marks the scheme in
         # X-Forwarded-Proto; an HTTP rule in DSM for the name, pointing
