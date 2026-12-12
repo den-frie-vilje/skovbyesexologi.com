@@ -21,7 +21,7 @@
 #   1. Register a GitHub OAuth App
 #      https://github.com/settings/applications/new
 #        Application name: Skovbye Sexologi CMS
-#        Homepage URL:     https://skovbyesexologi.com
+#        Homepage URL:     https://signeskovbye.com
 #        Authorization callback URL:
 #          https://skovbyesexologi-com.stage.denfrievilje.dk/auth/callback
 #      Copy the generated Client ID + Client Secret.
@@ -146,7 +146,7 @@ pose_options_gem: &pose_options_gem
 # at `/publish` on the staging domain — that page merges
 # `staging` → `main` via the GitHub API, which triggers
 # `deploy-production.yml` and the change lands on
-# skovbyesexologi.com shortly after.
+# signeskovbye.com shortly after.
 #
 # This approach replaces Sveltia's native `editorial_workflow`
 # feature (which is documented as not-yet-supported for GitHub at

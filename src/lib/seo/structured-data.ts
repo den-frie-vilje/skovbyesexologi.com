@@ -39,7 +39,7 @@ import { PUBLIC_SITE_URL } from '$env/static/public';
   the mode flag, and the dynamic fallback masked it).
 */
 function normalizeSiteUrl(raw: string | undefined): string {
-  const fallback = 'https://skovbyesexologi.com';
+  const fallback = 'https://signeskovbye.com';
   const value = (raw ?? '').trim() || fallback;
   return value.replace(/\/+$/, '');
 }
