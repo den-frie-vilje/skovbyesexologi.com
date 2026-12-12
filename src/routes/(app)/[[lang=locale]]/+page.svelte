@@ -315,12 +315,19 @@
 
       `.hero-spacer` reserves the vertical slot that eyebrow used
       to occupy (matched to its old height + padding-bottom) so
-      the statement + attribution + scroll-cue group keeps its
+      the attribution + statement + scroll-cue group keeps its
       previous visual centre of mass. Without it, the flex
       `justify-content: center` would pull the group upward by
       roughly half the eyebrow's former height.
     -->
     <div class="hero-spacer" aria-hidden="true"></div>
+    <!--
+      The role line reads as an eyebrow above the statement. It stays a
+      <p>: the statement is the page's <h1>.
+    -->
+    <p class="attribution reveal">
+      {hero.attribution}
+    </p>
     <!--
       Hero statement from a single markdown field: each line is a `.line`
       block, an italicised word becomes the accent-underline `<em>`, and
@@ -337,9 +344,6 @@
         </span>
       {/each}
     </h1>
-    <p class="attribution reveal">
-      {hero.attribution}
-    </p>
     <div class="hero-scroll">
       <span>{hero.scrollLabel}</span>
       <span class="arrow">↓</span>
@@ -505,7 +509,7 @@
   /*
     Top spacer — reserves the vertical slot the old `name-card`
     eyebrow used to occupy, so removing the eyebrow doesn't pull
-    the statement + attribution + scroll cue group upward. Height
+    the attribution + statement + scroll cue group upward. Height
     tracks the eyebrow's former footprint (two lines of 0.72rem
     mono + 4rem padding-bottom). `margin-bottom: auto` mirrors
     the old eyebrow's behaviour: pins the spacer to the top of
@@ -523,7 +527,7 @@
     line-height: 0.94;
     letter-spacing: -0.03em;
     font-weight: 400;
-    margin: 0 0 3rem;
+    margin: 0 0 4rem;
     max-width: 18ch;
   }
   /* Plain black — the WebGL canvas behind the text doesn't reliably
@@ -562,7 +566,7 @@
     text-transform: uppercase;
     color: var(--text-muted);
     max-width: 54ch;
-    margin: 0 0 4rem;
+    margin: 0 0 3rem;
   }
 
   .hero-scroll {
