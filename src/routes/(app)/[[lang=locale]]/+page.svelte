@@ -597,6 +597,43 @@
     }
   }
 
+  /*
+    Phones: the role line and the statement sit centred in what the
+    visitor sees on arrival, the viewport below the sticky header.
+
+    - `100svh` is the viewport with the browser's bars showing, so the
+      centre holds whether or not the URL bar is out. `--top-h` is the
+      header's measured height (SiteHeader); 4.8rem matches it before
+      hydration.
+    - The spacer and the statement's bottom margin would weigh the
+      group off-centre, so both drop out. The scroll cue leaves the
+      flow and pins to the hero's bottom edge.
+    - Top and bottom padding are equal, and deep enough to keep the
+      text clear of the scroll cue when a small screen makes the hero
+      grow past its minimum height.
+  */
+  @media (max-width: 719px) {
+    .hero {
+      min-height: calc(100vh - var(--top-h, 4.8rem));
+      min-height: calc(100svh - var(--top-h, 4.8rem));
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+    }
+    .hero-spacer {
+      display: none;
+    }
+    .statement {
+      margin-bottom: 0;
+    }
+    .hero-scroll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1.25rem;
+      margin-top: 0;
+    }
+  }
+
   /* ============== NAME SECTION ============== */
   .name-section {
     max-width: 1320px;
