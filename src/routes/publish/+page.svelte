@@ -6,7 +6,7 @@
   redeploys skovbyesexologi-com.stage.denfrievilje.dk within ~2 min; she reviews there,
   and when ready comes to this page and clicks "Publish to
   production" to merge staging into main. GH Actions then deploys
-  skovbyesexologi.com from main.
+  signeskovbye.com from main.
 
   Why not a GH Actions "workflow_dispatch" button the user clicks on
   github.com? Because she's not a GitHub user in the technical sense
@@ -256,7 +256,7 @@
         console.warn('Post-publish staging reset failed:', resetErr);
       }
 
-      publishMessage = `${count} commit${count === 1 ? '' : 's'} merged into ${BASE_BRANCH} via PR #${prNumber}. Production deploy starting — skovbyesexologi.com should reflect the change within ~2 minutes.`;
+      publishMessage = `${count} commit${count === 1 ? '' : 's'} merged into ${BASE_BRANCH} via PR #${prNumber}. Production deploy starting — signeskovbye.com should reflect the change within ~2 minutes.`;
       await loadDiff();
     } catch (e) {
       if (!needsLogin) error = (e as Error).message;
@@ -293,7 +293,7 @@
       Changes saved via <a href="/admin">the admin editor</a> land first on
       <strong>staging</strong>
       (skovbyesexologi-com.stage.denfrievilje.dk) for review. When you're ready for the changes to go
-      live on <strong>skovbyesexologi.com</strong>, click the button below.
+      live on <strong>signeskovbye.com</strong>, click the button below.
     </p>
   </header>
 

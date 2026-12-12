@@ -40,7 +40,7 @@
     label to the build-time env (localhost in dev, staging's
     hostname on staging), which is noise in a social share card.
   */
-  const siteHostname = 'skovbyesexologi.com';
+  const siteHostname = 'signeskovbye.com';
 
   /*
     Single stage anchor pinned to `.og-stage-zone` (full-area span

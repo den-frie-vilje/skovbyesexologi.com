@@ -315,12 +315,19 @@
 
       `.hero-spacer` reserves the vertical slot that eyebrow used
       to occupy (matched to its old height + padding-bottom) so
-      the statement + attribution + scroll-cue group keeps its
+      the attribution + statement + scroll-cue group keeps its
       previous visual centre of mass. Without it, the flex
       `justify-content: center` would pull the group upward by
       roughly half the eyebrow's former height.
     -->
     <div class="hero-spacer" aria-hidden="true"></div>
+    <!--
+      The role line reads as an eyebrow above the statement. It stays a
+      <p>: the statement is the page's <h1>.
+    -->
+    <p class="attribution reveal">
+      {hero.attribution}
+    </p>
     <!--
       Hero statement from a single markdown field: each line is a `.line`
       block, an italicised word becomes the accent-underline `<em>`, and
@@ -337,9 +344,6 @@
         </span>
       {/each}
     </h1>
-    <p class="attribution reveal">
-      {hero.attribution}
-    </p>
     <div class="hero-scroll">
       <span>{hero.scrollLabel}</span>
       <span class="arrow">↓</span>
@@ -505,7 +509,7 @@
   /*
     Top spacer — reserves the vertical slot the old `name-card`
     eyebrow used to occupy, so removing the eyebrow doesn't pull
-    the statement + attribution + scroll cue group upward. Height
+    the attribution + statement + scroll cue group upward. Height
     tracks the eyebrow's former footprint (two lines of 0.72rem
     mono + 4rem padding-bottom). `margin-bottom: auto` mirrors
     the old eyebrow's behaviour: pins the spacer to the top of
@@ -523,7 +527,7 @@
     line-height: 0.94;
     letter-spacing: -0.03em;
     font-weight: 400;
-    margin: 0 0 3rem;
+    margin: 0 0 4rem;
     max-width: 18ch;
   }
   /* Plain black — the WebGL canvas behind the text doesn't reliably
@@ -548,10 +552,13 @@
        are short marquee lines, not prose. */
     white-space: nowrap;
   }
+  /* Inline, so no line break can fall between the last word and the
+     dot (an inline-block would be its own breakable box). The nudge
+     is a relative offset because transforms skip inline boxes. */
   .dot {
     color: oklch(0.82 0.22 115);
-    display: inline-block;
-    transform: translateY(0.02em);
+    position: relative;
+    top: 0.02em;
     font-weight: 600;
   }
 
@@ -562,7 +569,7 @@
     text-transform: uppercase;
     color: var(--text-muted);
     max-width: 54ch;
-    margin: 0 0 4rem;
+    margin: 0 0 3rem;
   }
 
   .hero-scroll {
@@ -590,6 +597,43 @@
     50% {
       transform: translateY(6px);
       opacity: 1;
+    }
+  }
+
+  /*
+    Phones: the role line and the statement sit centred in what the
+    visitor sees on arrival, the viewport below the sticky header.
+
+    - `100svh` is the viewport with the browser's bars showing, so the
+      centre holds whether or not the URL bar is out. `--top-h` is the
+      header's measured height (SiteHeader); 4.8rem matches it before
+      hydration.
+    - The spacer and the statement's bottom margin would weigh the
+      group off-centre, so both drop out. The scroll cue leaves the
+      flow and pins to the hero's bottom edge.
+    - Top and bottom padding are equal, and deep enough to keep the
+      text clear of the scroll cue when a small screen makes the hero
+      grow past its minimum height.
+  */
+  @media (max-width: 719px) {
+    .hero {
+      min-height: calc(100vh - var(--top-h, 4.8rem));
+      min-height: calc(100svh - var(--top-h, 4.8rem));
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+    }
+    .hero-spacer {
+      display: none;
+    }
+    .statement {
+      margin-bottom: 0;
+    }
+    .hero-scroll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1.25rem;
+      margin-top: 0;
     }
   }
 

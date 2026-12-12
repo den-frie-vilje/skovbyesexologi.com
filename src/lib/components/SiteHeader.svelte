@@ -93,6 +93,18 @@
     re-renders the spans, and `settled` correctly keeps the
     intro from replaying mid-session.
   */
+  /*
+    The header's rendered height, published as `--top-h` on the root
+    element. Sections that fill "the viewport below the header" size
+    themselves from it (the homepage hero on phones).
+  */
+  let topHeight = $state(0);
+  $effect(() => {
+    if (topHeight > 0) {
+      document.documentElement.style.setProperty('--top-h', `${topHeight}px`);
+    }
+  });
+
   let dotsSettled = $state(false);
   let settledCount = 0;
   function onDotAnimationEnd(e: AnimationEvent) {
@@ -110,7 +122,7 @@
   making the whole row clickable was confusing users who expected
   the city label to behave differently from the brand mark.
 -->
-<header class="top">
+<header class="top" bind:offsetHeight={topHeight}>
   <!--
     Plain <a href> — brand-mark clicks scroll to the top of
     home. That matches the standard site-logo convention:
