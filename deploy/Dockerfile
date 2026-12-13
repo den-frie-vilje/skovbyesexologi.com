@@ -25,7 +25,7 @@
 # per RUN — but the per-version downloads cached by the first
 # activation stay on the layer fs, so subsequent activations are
 # pure PATH manipulation (instant).
-FROM pkgxdev/pkgx:latest@sha256:a752ba83d58f0429a21e11206af5be562b44674e1ac0e97f9022ae150a1b6973 AS builder
+FROM pkgxdev/pkgx:latest@sha256:0ae870886b894f1441f90b3a553ff4f450431dd0a2ee3e8f38fb5cb7dd365f57 AS builder
 WORKDIR /app
 
 # pkgx dev shellcode is bash 4+ syntax; the pkgx image's default
@@ -83,7 +83,7 @@ RUN eval "$(pkgx dev --shellcode 2>/dev/null)" && dev on && \
 # nginx widens the blast radius. uid 101 with no shell and
 # no write access to /usr/share/nginx/html keeps damage
 # contained.
-FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:592b23aa79a6e6c08ba4b20f1fff700e1328895705966722608e115d62e52d39
+FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
 # Drop the distro's default config so our server block is the
 # only one. Install wget — nginxinc/nginx-unprivileged is slim
